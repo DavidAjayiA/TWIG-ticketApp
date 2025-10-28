@@ -1,0 +1,23 @@
+{% extends 'base.twig' %}
+{% block title %}Signup — Coalition{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="max-w-xl mx-auto mt-8 card p-6 relative">
+    <h2 class="text-xl font-semibold mb-4">Create account</h2>
+    {% if error %}<div class="text-red-600 mb-3">{{ error }}</div>{% endif %}
+    <form method="post" action="/?route=auth/signup" class="space-y-4">
+      <div><label class="block text-sm">Email<input name="email" type="email" class="mt-1 w-full border rounded p-2" required/></label></div>
+
+      <div class="relative">
+        <label class="block text-sm">Password<input id="signupPwd" name="password" type="password" class="mt-1 w-full border rounded p-2 pr-10" required minlength="6"/></label>
+        <button type="button" id="toggleSignupPwd" class="absolute right-2 top-3">👁</button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Create account</button>
+        <a href="/?route=auth/login" class="text-sm text-blue-600">Already have an account?</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

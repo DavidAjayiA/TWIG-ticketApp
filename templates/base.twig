@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" class="transition-colors">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}Coalition Ticket App{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body class="transition-colors bg-gray-50 dark:bg-slate-900 dark:text-slate-100">
+  <header class="container py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="/?route=/"><strong class="text-lg">Coalition</strong></a>
+    </div>
+    <nav class="flex items-center gap-4">
+      <a class="text-sm" href="/?route=/">Home</a>
+      <a class="text-sm" href="/?route=dashboard">Dashboard</a>
+      <a class="text-sm" href="/?route=tickets">Tickets</a>
+      <button id="themeToggle" class="ml-2 p-2 rounded-md bg-gray-200 dark:bg-slate-700">🌓</button>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="container py-6 text-sm text-gray-500 dark:text-slate-400">© Coalition</footer>
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/tickets.js"></script>
+  <script src="/assets/js/session.js"></script>
+  <script src="/assets/js/toast.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends 'base.twig' %}
+{% block title %}Ticket — Coalition{% endblock %}
+{% block content %}
+<div class="container max-w-3xl mx-auto mt-6">
+  <div class="card p-6">
+    <h2 class="text-xl font-semibold mb-4">{{ ticket ? 'Edit Ticket' : 'New Ticket' }}</h2>
+    {% if error %}<div class="text-red-600 mb-3">{{ error }}</div>{% endif %}
+    <form method="post" action="/?route={{ ticket ? 'tickets/edit&id='~ticket.id : 'tickets/create' }}" class="space-y-4">
+      <div>
+        <label class="block">Title<input name="title" value="{{ ticket.title|default('') }}" class="mt-1 w-full border rounded p-2" required/></label>
+      </div>
+      <div>
+        <label class="block">Status
+          <select name="status" class="mt-1 w-full border rounded p-2">
+            <option value="open" {% if ticket and ticket.status=='open' %}selected{% endif %}>open</option>
+            <option value="in_progress" {% if ticket and ticket.status=='in_progress' %}selected{% endif %}>in_progress</option>
+            <option value="closed" {% if ticket and ticket.status=='closed' %}selected{% endif %}>closed</option>
+          </select>
+        </label>
+      </div>
+      <div>
+        <label class="block">Description<textarea name="description" class="mt-1 w-full border rounded p-2" maxlength="1000">{{ ticket.description|default('') }}</textarea></label>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">{{ ticket ? 'Update' : 'Create' }}</button>
+        <a href="/?route=tickets" class="px-3 py-2 border rounded">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
